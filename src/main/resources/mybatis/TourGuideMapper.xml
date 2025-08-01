@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.app.mapper.TourGuideMapper">
+
+	<select id="selectByEmail" parameterType="string"
+		resultType="TourGuide">
+		SELECT * FROM tour_guides
+		WHERE email = #{email}
+	</select>
+	
+<!--	Web API用-->
+	<select id="selectAll" resultType="TourGuide">
+	SELECT id,name,email FROM tour_guides ORDER BY id
+	</select>
+
+</mapper>

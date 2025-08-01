@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+DK+Loopet:wght@100..400&display=swap");
+
+.logo {
+  font-family: "Playwrite DK Loopet", cursive;
+  font-optical-sizing: auto;
+  font-style: normal;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: #000;
+}
+
+.logo.has-text-white {
+  font-family: "Playwrite DK Loopet", cursive;
+  font-optical-sizing: auto;
+  font-style: normal;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: #fff;
+}
+
+.navbar-burger {
+  color: #fff;
+}
+
+.navbar-link,
+.navbar-item:not(navbar-dropdown .is-selected) {
+  color: #fff;
+}
+
+.navbar-item.is-selected {
+  font-weight: bold;
+}
+
+.pagination-link.is-current {
+  background: #2e333d;
+}
+
+.question-icon {
+  display: inline-block;
+  width: 1.45em;
+  line-height: 1.4em;
+  padding-left: 0.2em;
+  background: #4d4d4d;
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.modal-background {
+  background: rgba(32, 54, 39, 0.68);
+}
+
+.navbar-dropdown .is-selected {
+  background: #e6fffb;
+  color: #00947e !important;
+}
+
+input[type="text"]:read-only {
+  background: repeating-linear-gradient(
+    -30deg,
+    #efeff3,
+    #efeff3 2px,
+    #fff 0,
+    #fff 4px
+  );
+  border: 1px solid rgb(96, 104, 104);
+}
+
+.change-password + label + input {
+  display: none;
+}
+
+.change-password:checked + label + input {
+  display: inline-block;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 0;
+  background: #fff;
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.search-bar .submit {
+  border: none;
+  width: 6em;
+  cursor: pointer;
+  background: #e6ecfb;
+}
+
+.search-bar .submit:hover {
+  background: #bdc3da;
+}
+
+.search-bar .keyword {
+  border: none;
+  width: 100%;
+  padding: 10px;
+  margin: 0;
+}
+
+.search-bar .keyword:focus-visible {
+  outline: none;
+}
+
+.pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

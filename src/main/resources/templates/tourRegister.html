@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{common::head('ツアー登録')}"></head>
+
+<body>
+	
+	<nav th:replace="~{common::navigation('tourRegister')}"></nav>
+
+	<div class="container">
+		<section class="section">
+			<h2 class="title is-4">ツアー登録</h2>
+
+			<form th:object="${tour}" action="" method="post" 
+			      enctype="multipart/form-data" class="mb-5">
+				<table class="table is-fullwidth">
+					<tbody>
+						<tr>
+							<th class="is-vcentered">ツアー名</th>
+							<td class="is-vcentered">
+								<div th:errors="*{title}" class="has-text-danger is-size-7 mb-1"></div>
+								<input class="input" type="text" th:field="*{title}" size="50" autofocus />
+							</td>
+						</tr>
+						<tr>
+							<th class="is-vcentered">
+								エリア
+							</th>
+							<td class="is-vcentered">
+								<div th:errors="*{area}" class="has-text-danger is-size-7 mb-1"></div>
+								<input class="input" type="text" th:field="*{area}" />
+							</td>
+						</tr>
+						<tr>
+							<th class="is-vcentered">
+								説明
+							</th>
+							<td class="is-vcentered">
+								<div th:errors="*{description}" class="has-text-danger is-size-7 mb-1"></div>
+								<textarea class="textarea" th:field="*{description}" />
+							</td>
+						</tr>
+						<tr>
+							<th class="is-vcentered">
+								画像
+							</th>
+							<td class="is-vcentered">
+								<div th:errors="*{photo}" class="has-text-danger is-size-7 mb-1"></div>
+								<input class="is-hidden" type="file" name="upfile" id="upfile" />
+								<label id="upfile-label" for="upfile" class="button is-secondary">
+									<th:block th:if="${#strings.isEmpty(tempFileName)}">画像を選択</th:block>
+									<th:block th:unless="${#strings.isEmpty(tempFileName)}">別の画像を選択</th:block>
+								</label>
+								<button id="unselect-image-button" 
+								        th:class="${'button is-danger has-text-white' + (#strings.isEmpty(tempFileName) ? ' is-hidden' : '')}"
+										type="button">画像の選択を解除</button>
+								<input type="hidden" name="tempFileName" th:value="${tempFileName}" id="temp-file-name-input" />
+								<div id="upfile-preview">
+									<img th:unless="${#strings.isEmpty(tempFileName)}" class="mt-3"
+									     th:src="@{/photos/temp/{fileName}(fileName=${tempFileName})}" />
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<input type="submit" class="button is-success has-text-white" value="登録する" />
+								<a class="button ml-2" th:href="@{/admin/tours}">キャンセル</a>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</form>
+		</section>
+	</div>
+	
+	<script th:src="@{/js/photo-preview.js}"></script>
+
+</body>
+
+</html>

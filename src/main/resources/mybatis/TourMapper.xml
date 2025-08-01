@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.app.mapper.TourMapper">
+
+	<select id="selectAllByGuide" parameterType="int"
+		resultType="Tour">
+		SELECT * FROM tours
+		WHERE guide_id = #{guideId}
+		ORDER BY updated_at DESC, id DESC
+	</select>
+
+	<select id="selectByIdAndGuide" resultType="Tour">
+		SELECT * FROM tours
+		WHERE id = #{id} AND guide_id = #{guideId}
+	</select>
+	
+	<insert id="insert" parameterType="Tour">
+		INSERT INTO tours (title, area, description, photo, guide_id, status)
+		VALUES (#{title}, #{area}, #{description}, #{photo}, #{guide.id}, 1)	
+	</insert>
+	
+	<insert id="update" parameterType="Tour">
+		UPDATE tours 
+		SET title = #{title}, area = #{area}, description = #{description}, 
+		    photo = #{photo}, status = #{status}
+		WHERE id = #{id} AND guide_id = #{guide.id}	
+	</insert>
+	
+	<insert id="delete" parameterType="Tour">
+		DELETE FROM tours 
+		WHERE id = #{id} AND guide_id = #{guide.id}
+	</insert>
+	
+<!--	WebAPI用-->
+	<resultMap id="joinedResult" type="Tour" autoMapping="true" >
+	<association property="guide" javaType="TourGuide" autoMapping="true">
+	<id column="guide" property="id"/>
+	</association>
+	</resultMap>
+	
+	<sql id="joinedSelection" >
+	SELECT
+		tours.id, tours.title, tours.description,
+		tours.area, tours.photo, tours.updated_at,
+		tours.guide_id, tours.status,
+		tour_guides.name,tour_guides.email
+	FROM tours
+	JOIN tour_guides ON tours.guide_id = tour_guides.id
+	WHERE tours.status =1
+	</sql>
+	
+	<sql id="findByKeyword">
+		title LIKE CONCAT("%", #{keyword},"%")
+		OR description LIKE CONCAT("%", #{keyword},"%")
+		OR area LIKE CONCAT("%", #{keyword},"%")
+	</sql>
+	
+	<select id="selectActive" resultMap="joinedResult">
+	<include refid="joinedSelection"/>
+	ORDER BY updated_at DESC,id DESC
+	</select>
+	
+	<select id="selectActiveByGuide" resultMap="joinedResult"
+	parameterType="int">
+	<include refid="joinedSelection"/>
+	AND guide_id = #{guideId}
+	ORDER BY updated_at DESC,id DESC
+	</select>
+	
+	<select id="selectActiveByKeyword" resultMap="joinedResult"
+	parameterType="String">
+	<include refid="joinedSelection"/>
+	AND (
+	<include refid="findByKeyword"/>
+	)
+	ORDER BY updated_at DESC,id DESC
+	</select>
+	
+	<select id="selectActiveByGuideAndKeyword" resultMap="joinedResult">
+	<include refid="joinedSelection"/>
+	AND guide_id = #{guideId}
+	AND (
+	<include refid="findByKeyword"/>
+	)
+	ORDER BY updated_at DESC,id DESC
+	</select>
+	
+	<select id="selectActiveById" resultMap="joinedResult"
+	parameterType="int">
+	<include refid="joinedSelection"/>
+	AND tours.id = #{id}
+	</select>
+	
+	
+	
+
+</mapper>

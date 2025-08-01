@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{common::head('ログイン')}"></head>
+  <body>
+    <section class="hero is-primary is-fullheight">
+      <div class="hero-body">
+        <div class="container">
+          <div class="columns is-centered">
+            <div
+              class="column is-6-tablet has-text-centered"
+            >
+              <form th:object="${tourGuide}" action="" method="post" class="box">
+                <h1 class="logo is-size-3">MyTours</h1>
+                <p class="is-italic mb-3">Management System Login</p>
+                
+                <th:block th:if="${#fields.hasGlobalErrors()}">
+                  <div class="message is-danger is-small">
+                    <div class="message-body" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+                  </div>
+                </th:block>
+
+                <div th:if="${flashMessage}" class="message is-success is-small">
+                    <div class="message-body">[[${flashMessage}]]</div>
+                </div>
+
+                <div class="field has-text-left">
+                  <span th:errors="*{email}" class="has-text-danger is-size-7"></span>
+                  <div class="control">
+                    <input th:field="*{email}" type="text" placeholder="メール" class="input" />
+                  </div>
+                </div>
+                <div class="field has-text-left">
+                  <span th:errors="*{password}" class="has-text-danger is-size-7"></span>
+                  <div class="control">
+                    <input th:field="*{password}" type="password" placeholder="パスワード" class="input" />
+                  </div>
+                </div>
+                <div class="field">
+                  <button class="has-text-white button is-success is-fullwidth mt-5">
+                    ログインする
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
